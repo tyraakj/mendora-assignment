@@ -18,7 +18,8 @@ import type {
 } from '../types/repair.ts';
 import { repairReducer, type RepairAction } from './repairReducer.ts';
 
-const STORAGE_KEY = 'mendora_tv_repair_demo_v1';
+const LEGACY_STORAGE_KEY = 'mendora_tv_repair_demo_v1';
+const STORAGE_KEY = 'mendora_tv_repair_demo_v2';
 
 interface RepairJobContextValue {
   state: RepairAppState;
@@ -112,6 +113,7 @@ function loadInitialState(): RepairAppState {
   }
 
   try {
+    window.localStorage.removeItem(LEGACY_STORAGE_KEY);
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) {
       return createInitialState();

@@ -70,16 +70,14 @@ function ProofToggleRow({
         aria-checked={checked}
         aria-labelledby={`${id}-label`}
         onClick={onToggle}
-        className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-colors cursor-pointer ${
-          checked
-            ? 'border-emerald-700 bg-emerald-600'
-            : 'border-slate-300 bg-slate-300'
-        }`}
+        className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-colors cursor-pointer ${checked
+          ? 'border-emerald-700 bg-emerald-600'
+          : 'border-slate-300 bg-slate-300'
+          }`}
       >
         <span
-          className={`inline-block h-4 w-4 rounded-full bg-white shadow-xs transition-transform ${
-            checked ? 'translate-x-5.5' : 'translate-x-1'
-          }`}
+          className={`inline-block h-4 w-4 rounded-full bg-white shadow-xs transition-transform ${checked ? 'translate-x-5.5' : 'translate-x-1'
+            }`}
         />
       </button>
     </div>
@@ -103,11 +101,14 @@ function SupplierPersonaBar({
   onSelectTab,
 }: SupplierPersonaBarProps) {
   return (
-    <section aria-label="Supplier persona switcher" className="space-y-2">
+    <section
+      aria-label="Supplier persona switcher"
+      className="grid grid-cols-1 md:grid-cols-12 gap-2.5 sm:gap-3 md:items-stretch"
+    >
       <div
         role="tablist"
         aria-label="Supplier account view"
-        className="grid grid-cols-2 gap-1.5 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xs"
+        className="md:col-span-6 grid grid-cols-2 gap-1.5 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xs"
       >
         {SUPPLIER_TABS.map((supplierId) => {
           const offerItem = offers[supplierId];
@@ -121,21 +122,19 @@ function SupplierPersonaBar({
               role="tab"
               aria-selected={isSelected}
               onClick={() => onSelectTab(supplierId)}
-              className={`flex items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-bold transition cursor-pointer min-w-0 ${
-                isSelected
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
-              }`}
+              className={`flex items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-bold transition cursor-pointer min-w-0 ${isSelected
+                ? 'bg-slate-900 text-white shadow-xs'
+                : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                }`}
             >
               <span className="truncate">{offerItem.name}</span>
               {pendingCount > 0 && (
                 <span
                   aria-label={`${pendingCount} awaiting check`}
-                  className={`inline-flex shrink-0 items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-extrabold leading-none ${
-                    isSelected
-                      ? 'bg-amber-400 text-slate-950'
-                      : 'border border-amber-300 bg-amber-100 text-amber-900'
-                  }`}
+                  className={`inline-flex shrink-0 items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-extrabold leading-none ${isSelected
+                    ? 'bg-amber-400 text-slate-950'
+                    : 'border border-amber-300 bg-amber-100 text-amber-900'
+                    }`}
                 >
                   <span className="h-1.5 w-1.5 rounded-full bg-amber-600 animate-pulse" />
                   <span>{pendingCount}</span>
@@ -146,7 +145,7 @@ function SupplierPersonaBar({
         })}
       </div>
 
-      <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 shadow-xs">
+      <div className="md:col-span-6 flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 shadow-xs">
         <div className="flex items-center gap-2 min-w-0">
           <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-700">
             <Store className="h-3.5 w-3.5" />
@@ -307,11 +306,10 @@ function BoardIdentificationCard({
               type="button"
               aria-pressed={activePhotoTab === 'board'}
               onClick={() => setActivePhotoTab('board')}
-              className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
-                activePhotoTab === 'board'
-                  ? 'bg-white text-slate-900 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
+              className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${activePhotoTab === 'board'
+                ? 'bg-white text-slate-900 shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
+                }`}
             >
               Marked Old Board
             </button>
@@ -319,11 +317,10 @@ function BoardIdentificationCard({
               type="button"
               aria-pressed={activePhotoTab === 'sticker'}
               onClick={() => setActivePhotoTab('sticker')}
-              className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
-                activePhotoTab === 'sticker'
-                  ? 'bg-white text-slate-900 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
+              className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${activePhotoTab === 'sticker'
+                ? 'bg-white text-slate-900 shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
+                }`}
             >
               TV Sticker
             </button>
@@ -333,11 +330,10 @@ function BoardIdentificationCard({
             type="button"
             aria-pressed={isPhotoZoomed}
             onClick={() => setIsPhotoZoomed((prev) => !prev)}
-            className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer ${
-              isPhotoZoomed
-                ? 'border-slate-900 bg-slate-900 text-white'
-                : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
-            }`}
+            className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer ${isPhotoZoomed
+              ? 'border-slate-900 bg-slate-900 text-white'
+              : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+              }`}
           >
             {isPhotoZoomed ? (
               <ZoomOut className="h-3 w-3" />
@@ -408,11 +404,10 @@ function BoardIdentificationCard({
             type="button"
             aria-pressed={activePhotoTab === 'board'}
             onClick={() => setActivePhotoTab('board')}
-            className={`flex items-center gap-2 rounded-lg border p-1.5 text-left transition cursor-pointer min-w-0 ${
-              activePhotoTab === 'board'
-                ? 'border-slate-900 bg-slate-50 ring-1 ring-slate-900/15'
-                : 'border-slate-200 bg-white hover:bg-slate-50'
-            }`}
+            className={`flex items-center gap-2 rounded-lg border p-1.5 text-left transition cursor-pointer min-w-0 ${activePhotoTab === 'board'
+              ? 'border-slate-900 bg-slate-50 ring-1 ring-slate-900/15'
+              : 'border-slate-200 bg-white hover:bg-slate-50'
+              }`}
           >
             <img
               src={SAMPLE_OLD_BOARD_URL}
@@ -433,11 +428,10 @@ function BoardIdentificationCard({
             type="button"
             aria-pressed={activePhotoTab === 'sticker'}
             onClick={() => setActivePhotoTab('sticker')}
-            className={`flex items-center gap-2 rounded-lg border p-1.5 text-left transition cursor-pointer min-w-0 ${
-              activePhotoTab === 'sticker'
-                ? 'border-slate-900 bg-slate-50 ring-1 ring-slate-900/15'
-                : 'border-slate-200 bg-white hover:bg-slate-50'
-            }`}
+            className={`flex items-center gap-2 rounded-lg border p-1.5 text-left transition cursor-pointer min-w-0 ${activePhotoTab === 'sticker'
+              ? 'border-slate-900 bg-slate-50 ring-1 ring-slate-900/15'
+              : 'border-slate-200 bg-white hover:bg-slate-50'
+              }`}
           >
             {capture.stickerCaptured ? (
               <img
@@ -488,11 +482,10 @@ function BoardIdentificationCard({
                 ? 'Pause technician voice note'
                 : 'Play technician voice note'
             }
-            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white shadow-xs transition cursor-pointer ${
-              playback.isPlaying
-                ? 'bg-amber-600 hover:bg-amber-700'
-                : 'bg-emerald-600 hover:bg-emerald-700'
-            }`}
+            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white shadow-xs transition cursor-pointer ${playback.isPlaying
+              ? 'bg-amber-600 hover:bg-amber-700'
+              : 'bg-emerald-600 hover:bg-emerald-700'
+              }`}
           >
             {playback.isPlaying ? (
               <Pause className="h-4 w-4 fill-current" />
@@ -520,13 +513,12 @@ function BoardIdentificationCard({
                 <span
                   key={idx}
                   style={{ height: `${effectiveHeight}%` }}
-                  className={`flex-1 rounded-full transition-all duration-150 ${
-                    isFilled
-                      ? playback.isPlaying
-                        ? 'bg-amber-500'
-                        : 'bg-emerald-600'
-                      : 'bg-slate-300'
-                  }`}
+                  className={`flex-1 rounded-full transition-all duration-150 ${isFilled
+                    ? playback.isPlaying
+                      ? 'bg-amber-500'
+                      : 'bg-emerald-600'
+                    : 'bg-slate-300'
+                    }`}
                 />
               );
             })}
@@ -610,21 +602,21 @@ function VerificationReplyCard({
   const isMetro = activeOffer.id === 'metro';
   const isMetroProofAttached = Boolean(
     activeOffer.donorPanelConfirmed &&
-      activeOffer.bootProofPhotoUrl &&
-      activeOffer.lvdsCloseupUrl &&
-      awaitingPings.length === 0,
+    activeOffer.bootProofPhotoUrl &&
+    activeOffer.lvdsCloseupUrl &&
+    awaitingPings.length === 0,
   );
   const isLakshmiUpgraded =
     isOfferFullyVerified(activeOffer) && awaitingPings.length === 0;
 
   const shouldGlowTechReturnCta = isMetro
     ? Boolean(
-        activeOffer.bootProofPhotoUrl &&
-          activeOffer.donorPanelConfirmed &&
-          awaitingPings.length === 0,
-      )
+      activeOffer.bootProofPhotoUrl &&
+      activeOffer.donorPanelConfirmed &&
+      awaitingPings.length === 0,
+    )
     : isLakshmiUpgraded ||
-      (answeredPings.length > 0 && awaitingPings.length === 0);
+    (answeredPings.length > 0 && awaitingPings.length === 0);
 
   const lakshmiRiskFlags: string[] = [];
   if (!activeOffer.hasBoardPhoto) {
@@ -646,13 +638,12 @@ function VerificationReplyCard({
   return (
     <section
       aria-label="Incoming verification pings and fast reply"
-      className={`rounded-2xl border bg-white p-3.5 shadow-xs space-y-3 ${
-        awaitingPings.length > 0
-          ? 'border-amber-300'
-          : answeredPings.length > 0
-            ? 'border-emerald-300'
-            : 'border-slate-200'
-      }`}
+      className={`rounded-2xl border bg-white p-3.5 shadow-xs space-y-3 ${awaitingPings.length > 0
+        ? 'border-amber-300'
+        : answeredPings.length > 0
+          ? 'border-emerald-300'
+          : 'border-slate-200'
+        }`}
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
@@ -682,26 +673,23 @@ function VerificationReplyCard({
             return (
               <div
                 key={ping.id}
-                className={`rounded-xl border p-2.5 space-y-2 ${
-                  isAwaiting
-                    ? 'border-amber-300 bg-amber-50'
-                    : 'border-emerald-300 bg-emerald-50/80'
-                }`}
+                className={`rounded-xl border p-2.5 space-y-2 ${isAwaiting
+                  ? 'border-amber-300 bg-amber-50'
+                  : 'border-emerald-300 bg-emerald-50/80'
+                  }`}
               >
                 <div className="flex items-start justify-between gap-2">
                   <p
-                    className={`text-xs font-bold leading-snug ${
-                      isAwaiting ? 'text-amber-950' : 'text-emerald-950'
-                    }`}
+                    className={`text-xs font-bold leading-snug ${isAwaiting ? 'text-amber-950' : 'text-emerald-950'
+                      }`}
                   >
                     {ping.label}
                   </p>
                   <span
-                    className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-extrabold ${
-                      isAwaiting
-                        ? 'bg-amber-500 text-slate-950'
-                        : 'bg-emerald-700 text-white'
-                    }`}
+                    className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-extrabold ${isAwaiting
+                      ? 'bg-amber-500 text-slate-950'
+                      : 'bg-emerald-700 text-white'
+                      }`}
                   >
                     {isAwaiting ? 'Awaiting' : 'Answered'}
                   </span>
@@ -742,11 +730,10 @@ function VerificationReplyCard({
           <button
             type="button"
             onClick={onConfirmMetro}
-            className={`inline-flex w-full items-center justify-center gap-2 rounded-xl px-3.5 py-3 text-xs font-extrabold shadow-xs transition active:scale-[0.99] cursor-pointer ${
-              isMetroProofAttached
-                ? 'border border-emerald-300 bg-emerald-50 text-emerald-900 hover:bg-emerald-100'
-                : 'bg-amber-500 text-slate-950 hover:bg-amber-400'
-            }`}
+            className={`inline-flex w-full items-center justify-center gap-2 rounded-xl px-3.5 py-3 text-xs font-extrabold shadow-xs transition active:scale-[0.99] cursor-pointer ${isMetroProofAttached
+              ? 'border border-emerald-300 bg-emerald-50 text-emerald-900 hover:bg-emerald-100'
+              : 'bg-amber-500 text-slate-950 hover:bg-amber-400'
+              }`}
           >
             {isMetroProofAttached ? (
               <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-700" />
@@ -844,11 +831,10 @@ function VerificationReplyCard({
           <button
             type="button"
             onClick={onUploadLakshmi}
-            className={`inline-flex w-full items-center justify-center gap-2 rounded-xl px-3.5 py-3 text-xs font-extrabold shadow-xs transition active:scale-[0.99] cursor-pointer ${
-              isLakshmiUpgraded
-                ? 'border border-emerald-300 bg-emerald-50 text-emerald-900 hover:bg-emerald-100'
-                : 'bg-amber-500 text-slate-950 hover:bg-amber-400'
-            }`}
+            className={`inline-flex w-full items-center justify-center gap-2 rounded-xl px-3.5 py-3 text-xs font-extrabold shadow-xs transition active:scale-[0.99] cursor-pointer ${isLakshmiUpgraded
+              ? 'border border-emerald-300 bg-emerald-50 text-emerald-900 hover:bg-emerald-100'
+              : 'bg-amber-500 text-slate-950 hover:bg-amber-400'
+              }`}
           >
             {isLakshmiUpgraded ? (
               <Check className="h-4 w-4 shrink-0 text-emerald-700 stroke-[2.5]" />
@@ -863,13 +849,12 @@ function VerificationReplyCard({
       <button
         type="button"
         onClick={onSwitchToTech}
-        className={`inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-3.5 py-3 text-xs font-extrabold transition active:scale-[0.99] cursor-pointer ${
-          shouldGlowTechReturnCta
-            ? 'bg-emerald-600 text-white ring-2 ring-emerald-400/60 shadow-[0_0_20px_rgba(5,150,105,0.45)] hover:bg-emerald-700'
-            : 'border border-slate-300 bg-slate-900 text-white hover:bg-slate-800'
-        }`}
+        className={`inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-3.5 py-3 text-xs font-extrabold transition active:scale-[0.99] cursor-pointer ${shouldGlowTechReturnCta
+          ? 'bg-emerald-600 text-white ring-2 ring-emerald-400/60 shadow-[0_0_20px_rgba(5,150,105,0.45)] hover:bg-emerald-700'
+          : 'border border-slate-300 bg-slate-900 text-white hover:bg-slate-800'
+          }`}
       >
-            <span>Switch Back to Technician View</span>
+        <span>Switch Back to Technician View</span>
         <ArrowRight className="h-3.5 w-3.5 shrink-0" />
       </button>
     </section>
@@ -1109,7 +1094,7 @@ export function SupplierScreen() {
   const awaitingCount = getAwaitingCheckCount(activeOffer);
 
   return (
-    <div className="space-y-3 px-3.5 pt-3.5 pb-6">
+    <div className="space-y-3 sm:space-y-4 w-full px-3.5 sm:px-6 lg:px-8 pt-3.5 sm:pt-5 pb-8">
       <SupplierPersonaBar
         offers={offers}
         activeSupplierTab={activeSupplierTab}
@@ -1120,42 +1105,48 @@ export function SupplierScreen() {
         }
       />
 
-      <BoardIdentificationCard
-        capture={capture}
-        requestSubmitted={requestSubmitted}
-      />
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-start">
+        <div className="lg:col-span-6">
+          <BoardIdentificationCard
+            capture={capture}
+            requestSubmitted={requestSubmitted}
+          />
+        </div>
 
-      <VerificationReplyCard
-        activeOffer={activeOffer}
-        onConfirmMetro={() =>
-          dispatch({
-            type: 'SUPPLIER_CONFIRM_PANEL_AND_BOOT',
-            supplierId: 'metro',
-          })
-        }
-        onUploadLakshmi={() =>
-          dispatch({
-            type: 'SUPPLIER_UPLOAD_LAKSHMI_PROOF',
-            supplierId: 'lakshmi',
-          })
-        }
-        onSwitchToTech={() => {
-          dispatch({ type: 'OPEN_INSPECTOR', supplierId: activeOffer.id });
-          dispatch({ type: 'SET_ROLE', role: 'technician' });
-        }}
-      />
+        <div className="lg:col-span-6 space-y-3 sm:space-y-4">
+          <VerificationReplyCard
+            activeOffer={activeOffer}
+            onConfirmMetro={() =>
+              dispatch({
+                type: 'SUPPLIER_CONFIRM_PANEL_AND_BOOT',
+                supplierId: 'metro',
+              })
+            }
+            onUploadLakshmi={() =>
+              dispatch({
+                type: 'SUPPLIER_UPLOAD_LAKSHMI_PROOF',
+                supplierId: 'lakshmi',
+              })
+            }
+            onSwitchToTech={() => {
+              dispatch({ type: 'OPEN_INSPECTOR', supplierId: activeOffer.id });
+              dispatch({ type: 'SET_ROLE', role: 'technician' });
+            }}
+          />
 
-      <LiveQuoteEditorCard
-        activeOffer={activeOffer}
-        capture={capture}
-        onUpdateOffer={(patch) =>
-          dispatch({
-            type: 'SUPPLIER_UPDATE_OFFER',
-            supplierId: activeOffer.id,
-            patch,
-          })
-        }
-      />
+          <LiveQuoteEditorCard
+            activeOffer={activeOffer}
+            capture={capture}
+            onUpdateOffer={(patch) =>
+              dispatch({
+                type: 'SUPPLIER_UPDATE_OFFER',
+                supplierId: activeOffer.id,
+                patch,
+              })
+            }
+          />
+        </div>
+      </div>
     </div>
   );
 }
