@@ -137,7 +137,7 @@ export function CustomerQuoteModal({
     >
       <div
         onClick={(event) => event.stopPropagation()}
-        className="w-full max-w-[366px] max-h-[88dvh] overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl"
+        className="w-full max-w-md sm:max-w-lg max-h-[88dvh] overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl"
       >
         {/* Header */}
         <div className="sticky top-0 z-10 flex items-start justify-between gap-2 border-b border-slate-200 bg-white px-4 py-3">
@@ -228,11 +228,10 @@ export function CustomerQuoteModal({
               <p className="text-xs font-extrabold text-emerald-950">
                 {isAltVerifiedProtected
                   ? `Protected & tested ₹${formattedPrice} board`
-                  : `Why a tested ₹${formattedPrice} board saves money${
-                      alternativeOffer && !alternativeOffer.benchTested
-                        ? ` vs ₹${altPriceFormatted} untested`
-                        : ''
-                    }`}
+                  : `Why a tested ₹${formattedPrice} board saves money${alternativeOffer && !alternativeOffer.benchTested
+                    ? ` vs ₹${altPriceFormatted} untested`
+                    : ''
+                  }`}
               </p>
               <p className="text-xs leading-relaxed text-emerald-950">
                 A verified, bench-tested board with {offer.fitReturnPolicy} (₹
@@ -292,15 +291,14 @@ export function CustomerQuoteModal({
           )}
 
           {/* Modal Actions */}
-          <div className="flex flex-col gap-2 pt-1">
+          <div className="flex flex-col sm:flex-row-reverse gap-2 pt-1">
             <button
               type="button"
               onClick={handleCopySummary}
-              className={`inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-3.5 py-2.5 text-xs font-bold shadow-xs transition cursor-pointer ${
-                copyStatus === 'copied'
-                  ? 'bg-emerald-700 text-white'
-                  : 'bg-slate-900 text-white hover:bg-slate-800'
-              }`}
+              className={`inline-flex w-full sm:flex-1 items-center justify-center gap-1.5 rounded-xl px-3.5 py-2.5 text-xs font-bold shadow-xs transition cursor-pointer ${copyStatus === 'copied'
+                ? 'bg-emerald-700 text-white'
+                : 'bg-slate-900 text-white hover:bg-slate-800'
+                }`}
             >
               {copyStatus === 'copied' ? (
                 <>
@@ -318,7 +316,7 @@ export function CustomerQuoteModal({
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex w-full items-center justify-center rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-50 cursor-pointer"
+              className="inline-flex w-full sm:w-28 items-center justify-center rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-50 cursor-pointer"
             >
               Close
             </button>

@@ -100,9 +100,9 @@ export function CaptureScreen() {
       setRecording((prev) =>
         prev.isRecording
           ? {
-              ...prev,
-              elapsedSec: Number((prev.elapsedSec + 0.25).toFixed(2)),
-            }
+            ...prev,
+            elapsedSec: Number((prev.elapsedSec + 0.25).toFixed(2)),
+          }
           : prev,
       );
     }, 250);
@@ -269,17 +269,27 @@ export function CaptureScreen() {
 
   return (
     <div className="flex min-h-full flex-col">
-      <div className="flex-1 space-y-3 px-3.5 pt-3.5 pb-4">
+      <div className="flex-1 w-full px-3.5 sm:px-6 lg:px-8 pt-3.5 sm:pt-5 pb-6 space-y-3 sm:space-y-4">
         {/* Top Hero Card */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xs">
-          <h1 className="text-[15px] font-extrabold tracking-tight text-[#111827]">
-            Need a replacement board?
-          </h1>
-          <p className="mt-1 text-xs leading-relaxed text-slate-600">
-            Snap TV sticker + old board, mark damaged area &amp; speak. No SKU
-            typing needed.
-          </p>
+        <section className="rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-4 shadow-xs sm:flex sm:items-center sm:justify-between sm:gap-4">
+          <div>
+            <h1 className="text-[15px] sm:text-base font-extrabold tracking-tight text-[#111827]">
+              Need a replacement board?
+            </h1>
+            <p className="mt-1 text-xs sm:text-sm leading-relaxed text-slate-600">
+              Snap TV sticker + old board, mark damaged area &amp; speak. No SKU
+              typing needed.
+            </p>
+          </div>
+          <div className="hidden sm:flex shrink-0 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs">
+            <span className="font-semibold text-slate-500">Active TV:</span>
+            <span className="font-mono font-bold text-slate-900">
+              {capture.tvBrandModel}
+            </span>
+          </div>
         </section>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4 items-start">
 
         {/* Step 1: TV & Panel Sticker */}
         <section className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xs space-y-3">
@@ -317,7 +327,7 @@ export function CaptureScreen() {
               <img
                 src={activeStickerSrc}
                 alt="TV back model and panel sticker"
-                className="block h-36 w-full object-cover"
+                className="block h-36 sm:h-44 w-full object-cover"
               />
               <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-gradient-to-t from-slate-950/85 via-slate-950/45 to-transparent px-2.5 pt-5 pb-2">
                 <span className="inline-flex items-center gap-1 rounded-full bg-emerald-700 px-2 py-0.5 text-[10px] font-bold text-white shadow-xs">
@@ -496,11 +506,10 @@ export function CaptureScreen() {
               type="button"
               onClick={() => setIsBoardZoomed((prev) => !prev)}
               aria-pressed={isBoardZoomed}
-              className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer ${
-                isBoardZoomed
-                  ? 'border-slate-900 bg-slate-900 text-white'
-                  : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
-              }`}
+              className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer ${isBoardZoomed
+                ? 'border-slate-900 bg-slate-900 text-white'
+                : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+                }`}
             >
               {isBoardZoomed ? (
                 <ZoomOut className="h-3 w-3" />
@@ -612,11 +621,10 @@ export function CaptureScreen() {
                 aria-label={
                   playback.isPlaying ? 'Pause voice note' : 'Play voice note'
                 }
-                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white shadow-xs transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
-                  playback.isPlaying
-                    ? 'bg-amber-600 hover:bg-amber-700'
-                    : 'bg-emerald-600 hover:bg-emerald-700'
-                }`}
+                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white shadow-xs transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${playback.isPlaying
+                  ? 'bg-amber-600 hover:bg-amber-700'
+                  : 'bg-emerald-600 hover:bg-emerald-700'
+                  }`}
               >
                 {playback.isPlaying ? (
                   <Pause className="h-4 w-4 fill-current" />
@@ -637,8 +645,8 @@ export function CaptureScreen() {
                     const pulseOffset =
                       recording.isRecording || playback.isPlaying
                         ? ((idx + Math.floor(displayedElapsed * 5 + recording.elapsedSec * 4)) %
-                            3) *
-                          8
+                          3) *
+                        8
                         : 0;
                     const effectiveHeight = Math.min(
                       100,
@@ -649,15 +657,14 @@ export function CaptureScreen() {
                       <span
                         key={idx}
                         style={{ height: `${effectiveHeight}%` }}
-                        className={`flex-1 rounded-full transition-all duration-150 ${
-                          recording.isRecording
-                            ? 'bg-red-500 animate-pulse'
-                            : isFilled
-                              ? playback.isPlaying
-                                ? 'bg-amber-500'
-                                : 'bg-emerald-600'
-                              : 'bg-slate-300'
-                        }`}
+                        className={`flex-1 rounded-full transition-all duration-150 ${recording.isRecording
+                          ? 'bg-red-500 animate-pulse'
+                          : isFilled
+                            ? playback.isPlaying
+                              ? 'bg-amber-500'
+                              : 'bg-emerald-600'
+                            : 'bg-slate-300'
+                          }`}
                       />
                     );
                   })}
@@ -690,11 +697,10 @@ export function CaptureScreen() {
               <button
                 type="button"
                 onClick={handleToggleRecord}
-                className={`inline-flex w-full items-center justify-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
-                  recording.isRecording
-                    ? 'border-red-300 bg-red-50 text-red-700 hover:bg-red-100'
-                    : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-100'
-                }`}
+                className={`inline-flex w-full items-center justify-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition cursor-pointer ${recording.isRecording
+                  ? 'border-red-300 bg-red-50 text-red-700 hover:bg-red-100'
+                  : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-100'
+                  }`}
               >
                 {recording.isRecording ? (
                   <>
@@ -739,11 +745,10 @@ export function CaptureScreen() {
                     onClick={() =>
                       dispatch({ type: 'TOGGLE_SYMPTOM', symptom })
                     }
-                    className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition active:scale-[0.98] cursor-pointer ${
-                      isSelected
-                        ? 'border-slate-900 bg-slate-900 text-white shadow-xs'
-                        : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
-                    }`}
+                    className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition active:scale-[0.98] cursor-pointer ${isSelected
+                      ? 'border-slate-900 bg-slate-900 text-white shadow-xs'
+                      : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+                      }`}
                   >
                     {isSelected && <Check className="h-3.5 w-3.5 stroke-[2.5]" />}
                     <span>{symptom}</span>
@@ -755,7 +760,7 @@ export function CaptureScreen() {
         </section>
 
         {/* Progressive Disclosure: Connector & Pinout Clues */}
-        <section className="rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden">
+        <section className="rounded-2xl border border-slate-200 bg-white shadow-xs overflow-hidden md:col-span-1 xl:col-span-3">
           <button
             type="button"
             aria-expanded={capture.showPinoutClues}
@@ -796,11 +801,10 @@ export function CaptureScreen() {
                       onClick={() =>
                         dispatch({ type: 'TOGGLE_CONNECTOR_CLUE', clue })
                       }
-                      className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition active:scale-[0.98] cursor-pointer ${
-                        isSelected
-                          ? 'border-emerald-700 bg-emerald-50 text-emerald-900'
-                          : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
-                      }`}
+                      className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition active:scale-[0.98] cursor-pointer ${isSelected
+                        ? 'border-emerald-700 bg-emerald-50 text-emerald-900'
+                        : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+                        }`}
                     >
                       {isSelected && (
                         <Check className="h-3.5 w-3.5 stroke-[2.5] text-emerald-700" />
@@ -816,18 +820,32 @@ export function CaptureScreen() {
             </div>
           )}
         </section>
+        </div>
       </div>
 
       {/* Sticky Bottom Primary CTA */}
-      <div className="sticky bottom-0 z-20 border-t border-slate-200/90 bg-white/95 px-3.5 py-3 backdrop-blur-xs">
-        <button
-          type="button"
-          onClick={() => dispatch({ type: 'SUBMIT_REQUEST' })}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3.5 text-sm font-bold text-white shadow-lg transition hover:bg-emerald-700 active:scale-[0.99] cursor-pointer"
-        >
-          <Send className="h-4 w-4" />
-          <span>Send Board Request to Suppliers</span>
-        </button>
+      <div className="sticky bottom-0 z-20 w-full border-t border-slate-200/90 bg-white/95 backdrop-blur-xs">
+        <div className="w-full px-3.5 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+          <p className="hidden sm:block text-xs font-medium text-slate-600 truncate">
+            Job summary:{' '}
+            <span className="font-bold text-slate-900">
+              {capture.tvBrandModel}
+            </span>{' '}
+            ·{' '}
+            <span className="font-mono text-amber-800 font-semibold">
+              {capture.panelCode}
+            </span>{' '}
+            · {capture.selectedSymptoms.length} symptoms
+          </p>
+          <button
+            type="button"
+            onClick={() => dispatch({ type: 'SUBMIT_REQUEST' })}
+            className="flex w-full sm:w-auto sm:shrink-0 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3.5 sm:py-3 text-sm font-bold text-white shadow-lg transition hover:bg-emerald-700 active:scale-[0.99] cursor-pointer"
+          >
+            <Send className="h-4 w-4" />
+            <span>Send Board Request to Suppliers</span>
+          </button>
+        </div>
       </div>
     </div>
   );

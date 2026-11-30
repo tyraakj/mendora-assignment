@@ -56,9 +56,8 @@ function OfferEvidencePreview({
               Board Photo &amp; Code
             </dt>
             <dd
-              className={`truncate font-mono font-semibold ${
-                offer.hasBoardPhoto ? 'text-emerald-800' : 'text-red-800'
-              }`}
+              className={`truncate font-mono font-semibold ${offer.hasBoardPhoto ? 'text-emerald-800' : 'text-red-800'
+                }`}
             >
               {offer.hasBoardPhoto
                 ? `${offer.boardPcbCode} · ${offer.assemblyCode}`
@@ -78,9 +77,8 @@ function OfferEvidencePreview({
               Bench Tested
             </dt>
             <dd
-              className={`font-semibold leading-tight ${
-                offer.benchTested ? 'text-emerald-800' : 'text-red-800'
-              }`}
+              className={`font-semibold leading-tight ${offer.benchTested ? 'text-emerald-800' : 'text-red-800'
+                }`}
             >
               {offer.benchTestDetails}
             </dd>
@@ -98,11 +96,10 @@ function OfferEvidencePreview({
               Donor {tvSizeDisplay} Panel
             </dt>
             <dd
-              className={`font-semibold leading-tight ${
-                offer.donorPanelConfirmed && offer.bootProofPhotoUrl
-                  ? 'text-emerald-800'
-                  : 'text-amber-900'
-              }`}
+              className={`font-semibold leading-tight ${offer.donorPanelConfirmed && offer.bootProofPhotoUrl
+                ? 'text-emerald-800'
+                : 'text-amber-900'
+                }`}
             >
               {offer.donorPanelConfirmed && offer.bootProofPhotoUrl
                 ? `${offer.donorPanelConfirmed} Confirmed`
@@ -134,10 +131,10 @@ export function OffersScreen() {
   const isLakshmiVerified = isOfferFullyVerified(lakshmi);
   const hasLakshmiAnyProof = Boolean(
     lakshmi.hasBoardPhoto ||
-      lakshmi.benchTested ||
-      lakshmi.hasFitGuarantee ||
-      lakshmi.donorPanelConfirmed ||
-      lakshmi.bootProofPhotoUrl,
+    lakshmi.benchTested ||
+    lakshmi.hasFitGuarantee ||
+    lakshmi.donorPanelConfirmed ||
+    lakshmi.bootProofPhotoUrl,
   );
   const isLakshmiAwaitingCheck = lakshmiAwaitingCount > 0;
   const tvSizeDisplay = capture.tvSizeInches.trim() || '43"';
@@ -150,24 +147,24 @@ export function OffersScreen() {
   }
 
   return (
-    <div className="space-y-3 px-3.5 pt-3.5 pb-6">
+    <div className="space-y-3 sm:space-y-4 w-full px-3.5 sm:px-6 lg:px-8 pt-3.5 sm:pt-5 pb-8">
       {/* Active Hold Ticket Banner */}
       {holdOrder && (
         <section
           aria-label="Active hold ticket"
-          className="rounded-2xl border border-emerald-300 bg-emerald-50 p-3 shadow-xs space-y-2"
+          className="rounded-2xl border border-emerald-300 bg-emerald-50 p-3 sm:p-4 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-4"
         >
-          <div className="flex items-start gap-2.5">
+          <div className="flex items-start gap-2.5 min-w-0">
             <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-700 text-white">
               <TicketCheck className="h-4 w-4" />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-xs font-extrabold leading-snug text-emerald-950">
+              <p className="text-xs sm:text-sm font-extrabold leading-snug text-emerald-950">
                 Hold Locked: Ticket #{holdOrder.ticketCode} with{' '}
                 {holdOrder.supplierName} (₹
                 {holdOrder.priceInr.toLocaleString('en-IN')})
               </p>
-              <p className="mt-0.5 text-[11px] font-medium text-emerald-800">
+              <p className="mt-0.5 text-[11px] sm:text-xs font-medium text-emerald-800">
                 Board reserved pending fit verification
               </p>
             </div>
@@ -181,7 +178,7 @@ export function OffersScreen() {
                 supplierId: holdOrder.supplierId,
               })
             }
-            className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-700 px-3 py-2 text-xs font-bold text-white transition hover:bg-emerald-800 cursor-pointer"
+            className="inline-flex w-full sm:w-auto shrink-0 items-center justify-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2 text-xs font-bold text-white transition hover:bg-emerald-800 cursor-pointer"
           >
             <span>View Hold Ticket</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -192,7 +189,7 @@ export function OffersScreen() {
       {/* Job Summary Reference Strip */}
       <section
         aria-label="Active repair job summary"
-        className="rounded-2xl bg-slate-900 px-3.5 py-2.5 text-white shadow-xs"
+        className="rounded-2xl bg-slate-900 px-3.5 sm:px-4 py-2.5 sm:py-3 text-white shadow-xs"
       >
         <div className="flex items-center justify-between gap-2.5">
           <div className="min-w-0 flex-1">
@@ -228,11 +225,11 @@ export function OffersScreen() {
       {totalPendingCount > 0 && (
         <section
           aria-live="polite"
-          className="rounded-2xl border border-amber-300 bg-amber-50 p-3 shadow-xs space-y-2"
+          className="rounded-2xl border border-amber-300 bg-amber-50 p-3 sm:p-4 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-4"
         >
-          <div className="flex items-start gap-2">
-            <BellRing className="mt-0.5 h-4 w-4 shrink-0 text-amber-800 animate-pulse" />
-            <p className="text-xs font-bold leading-snug text-amber-950">
+          <div className="flex items-start sm:items-center gap-2 min-w-0">
+            <BellRing className="mt-0.5 sm:mt-0 h-4 w-4 shrink-0 text-amber-800 animate-pulse" />
+            <p className="text-xs sm:text-sm font-bold leading-snug text-amber-950">
               Waiting for supplier reply on {totalPendingCount} compatibility
               check(s)
             </p>
@@ -241,7 +238,7 @@ export function OffersScreen() {
           <button
             type="button"
             onClick={() => jumpToSupplierPortal(firstAwaitingSupplier)}
-            className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-amber-400 bg-amber-100 px-3 py-2 text-xs font-bold text-amber-950 transition hover:bg-amber-200 cursor-pointer"
+            className="inline-flex w-full sm:w-auto shrink-0 items-center justify-center gap-1.5 rounded-xl border border-amber-400 bg-amber-100 px-4 py-2 text-xs font-bold text-amber-950 transition hover:bg-amber-200 cursor-pointer"
           >
             <span>Reply in Supplier View →</span>
           </button>
@@ -251,21 +248,24 @@ export function OffersScreen() {
       {/* Section Header */}
       <div className="flex items-baseline justify-between gap-2 px-0.5">
         <div className="min-w-0">
-          <h1 className="text-sm font-extrabold tracking-tight text-slate-900">
+          <h1 className="text-sm sm:text-base font-extrabold tracking-tight text-slate-900">
             2 Supplier Quotes
           </h1>
-          <p className="text-[11px] font-medium text-slate-600">
+          <p className="text-[11px] sm:text-xs font-medium text-slate-600">
             Verify board photo, bench test &amp; {tvSizeDisplay} panel fit
             before ordering
           </p>
         </div>
       </div>
 
+      {/* Competing Offer Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 items-stretch">
       {/* Offer Card 1 — Metro TV Parts */}
       <article
         aria-label={metro.name}
-        className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xs space-y-3"
+        className="flex flex-col justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-4 shadow-xs"
       >
+        <div className="space-y-3">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
             <h2 className="text-sm font-extrabold text-slate-900 truncate">
@@ -312,6 +312,7 @@ export function OffersScreen() {
 
         {/* Board Thumbnail + 3 Plain-Language Compatibility Rows */}
         <OfferEvidencePreview offer={metro} tvSizeDisplay={tvSizeDisplay} />
+        </div>
 
         {/* Primary CTA */}
         <button
@@ -319,7 +320,7 @@ export function OffersScreen() {
           onClick={() =>
             dispatch({ type: 'OPEN_INSPECTOR', supplierId: 'metro' })
           }
-          className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-slate-800 active:scale-[0.99] cursor-pointer"
+          className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-slate-800 active:scale-[0.99] cursor-pointer mt-auto"
         >
           <span>Compare Board &amp; Verify Fit</span>
           <ArrowRight className="h-3.5 w-3.5" />
@@ -329,14 +330,14 @@ export function OffersScreen() {
       {/* Offer Card 2 — Lakshmi Spares */}
       <article
         aria-label={lakshmi.name}
-        className={`rounded-2xl border bg-white p-3.5 shadow-xs space-y-3 ${
-          isLakshmiVerified
-            ? 'border-emerald-300'
-            : hasLakshmiAnyProof
-              ? 'border-amber-300'
-              : 'border-red-200'
-        }`}
+        className={`flex flex-col justify-between gap-3 rounded-2xl border bg-white p-3.5 sm:p-4 shadow-xs ${isLakshmiVerified
+          ? 'border-emerald-300'
+          : hasLakshmiAnyProof
+            ? 'border-amber-300'
+            : 'border-red-200'
+          }`}
       >
+        <div className="space-y-3">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
             <h2 className="text-sm font-extrabold text-slate-900 truncate">
@@ -380,11 +381,10 @@ export function OffersScreen() {
                 </span>
               )}
               <span
-                className={`inline-flex items-center rounded-full border px-2 py-1 text-[10px] font-bold ${
-                  lakshmi.hasFitGuarantee
-                    ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
-                    : 'border-red-200 bg-red-50 text-red-900'
-                }`}
+                className={`inline-flex items-center rounded-full border px-2 py-1 text-[10px] font-bold ${lakshmi.hasFitGuarantee
+                  ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                  : 'border-red-200 bg-red-50 text-red-900'
+                  }`}
               >
                 {lakshmi.fitReturnPolicy}
               </span>
@@ -394,9 +394,27 @@ export function OffersScreen() {
               offer={lakshmi}
               tvSizeDisplay={tvSizeDisplay}
             />
+          </>
+        ) : (
+          <div className="rounded-xl border border-red-200 bg-red-50 p-3 space-y-1.5">
+            <div className="flex items-center gap-1.5 text-red-900">
+              <ShieldAlert className="h-4 w-4 shrink-0 text-red-700" />
+              <p className="text-xs font-extrabold leading-snug">
+                High Risk — No Board Photo · Untested · No Returns
+              </p>
+            </div>
+            <p className="text-xs leading-relaxed text-red-950">
+              Board could be from a 50&quot; TV or have dead HDMI. Don&apos;t
+              risk ₹{lakshmi.priceInr.toLocaleString('en-IN')} blind.
+            </p>
+          </div>
+        )}
+        </div>
 
+        {hasLakshmiAnyProof ? (
+          <div className="space-y-2 mt-auto">
             {!isLakshmiVerified && (
-              <div className="space-y-2">
+              <div>
                 {isLakshmiAwaitingCheck ? (
                   <button
                     type="button"
@@ -437,65 +455,49 @@ export function OffersScreen() {
               <span>Compare Board &amp; Verify Fit</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
-          </>
+          </div>
         ) : (
-          <>
-            {/* High Risk Banner */}
-            <div className="rounded-xl border border-red-200 bg-red-50 p-3 space-y-1.5">
-              <div className="flex items-center gap-1.5 text-red-900">
-                <ShieldAlert className="h-4 w-4 shrink-0 text-red-700" />
-                <p className="text-xs font-extrabold leading-snug">
-                  High Risk — No Board Photo · Untested · No Returns
-                </p>
-              </div>
-              <p className="text-xs leading-relaxed text-red-950">
-                Board could be from a 50&quot; TV or have dead HDMI. Don&apos;t
-                risk ₹{lakshmi.priceInr.toLocaleString('en-IN')} blind.
-              </p>
-            </div>
-
-            {/* Safe Action + Secondary Risk Details */}
-            <div className="space-y-2">
-              {isLakshmiAwaitingCheck ? (
-                <button
-                  type="button"
-                  onClick={() => jumpToSupplierPortal('lakshmi')}
-                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-amber-300 bg-amber-100 px-3.5 py-2.5 text-xs font-bold text-amber-950 transition hover:bg-amber-200 cursor-pointer"
-                >
-                  <BellRing className="h-3.5 w-3.5 shrink-0" />
-                  <span>Photo Requested · Reply in Supplier View →</span>
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() =>
-                    dispatch({
-                      type: 'ASK_SUPPLIER_CHECK',
-                      supplierId: 'lakshmi',
-                      checkType: 'photo_and_test',
-                    })
-                  }
-                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-amber-400 bg-amber-50 px-3.5 py-2.5 text-xs font-bold text-amber-950 transition hover:bg-amber-100 active:scale-[0.99] cursor-pointer"
-                >
-                  <MessageSquarePlus className="h-3.5 w-3.5 shrink-0 text-amber-800" />
-                  <span>Ask for Board Photo &amp; Test Proof</span>
-                </button>
-              )}
-
+          <div className="space-y-2 mt-auto">
+            {isLakshmiAwaitingCheck ? (
+              <button
+                type="button"
+                onClick={() => jumpToSupplierPortal('lakshmi')}
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-amber-300 bg-amber-100 px-3.5 py-2.5 text-xs font-bold text-amber-950 transition hover:bg-amber-200 cursor-pointer"
+              >
+                <BellRing className="h-3.5 w-3.5 shrink-0" />
+                <span>Photo Requested · Reply in Supplier View →</span>
+              </button>
+            ) : (
               <button
                 type="button"
                 onClick={() =>
-                  dispatch({ type: 'OPEN_INSPECTOR', supplierId: 'lakshmi' })
+                  dispatch({
+                    type: 'ASK_SUPPLIER_CHECK',
+                    supplierId: 'lakshmi',
+                    checkType: 'photo_and_test',
+                  })
                 }
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-100 hover:text-slate-900 cursor-pointer"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-amber-400 bg-amber-50 px-3.5 py-2.5 text-xs font-bold text-amber-950 transition hover:bg-amber-100 active:scale-[0.99] cursor-pointer"
               >
-                <Eye className="h-3.5 w-3.5 shrink-0 text-slate-500" />
-                <span>Inspect Risk Details</span>
+                <MessageSquarePlus className="h-3.5 w-3.5 shrink-0 text-amber-800" />
+                <span>Ask for Board Photo &amp; Test Proof</span>
               </button>
-            </div>
-          </>
+            )}
+
+            <button
+              type="button"
+              onClick={() =>
+                dispatch({ type: 'OPEN_INSPECTOR', supplierId: 'lakshmi' })
+              }
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-100 hover:text-slate-900 cursor-pointer"
+            >
+              <Eye className="h-3.5 w-3.5 shrink-0 text-slate-500" />
+              <span>Inspect Risk Details</span>
+            </button>
+          </div>
         )}
       </article>
+      </div>
     </div>
   );
 }

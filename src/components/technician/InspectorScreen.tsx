@@ -108,7 +108,7 @@ export function InspectorScreen() {
     proofPhotos.find((photo) => photo.id === expandedProofId) ?? null;
 
   return (
-    <div className="space-y-3 px-3.5 pt-3 pb-6">
+    <div className="space-y-3 sm:space-y-4 w-full px-3.5 sm:px-6 lg:px-8 pt-3 sm:pt-5 pb-8">
       {/* Top Back Bar */}
       <div className="flex items-center justify-between gap-2">
         <button
@@ -116,40 +116,40 @@ export function InspectorScreen() {
           onClick={() =>
             dispatch({ type: 'SET_TECH_SCREEN', screen: 'offers' })
           }
-          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-800 shadow-xs transition hover:bg-slate-50 cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 shadow-xs transition hover:bg-slate-50 cursor-pointer"
         >
           <span>← Back to Offers</span>
         </button>
 
-        <span className="truncate rounded-lg bg-slate-900 px-2 py-1 font-mono text-[10px] font-semibold text-amber-300">
+        <span className="truncate rounded-lg bg-slate-900 px-2.5 py-1 font-mono text-[10px] sm:text-xs font-semibold text-amber-300">
           {capture.tvSizeInches} {capture.panelCode}
         </span>
       </div>
 
       {/* Supplier Header Card */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xs space-y-2.5">
-        <div className="flex items-start justify-between gap-2">
+      <section className="rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-4 shadow-xs flex flex-col md:flex-row md:items-center md:justify-between gap-2.5 md:gap-4">
+        <div className="flex items-start justify-between gap-2 md:gap-6 flex-1 min-w-0">
           <div className="min-w-0">
-            <h1 className="truncate text-base font-extrabold text-slate-900">
+            <h1 className="truncate text-base sm:text-lg font-extrabold text-slate-900">
               {offer.name}
             </h1>
-            <p className="mt-0.5 text-[11px] font-medium text-slate-600">
+            <p className="mt-0.5 text-[11px] sm:text-xs font-medium text-slate-600">
               {offer.city} · {offer.responseTime}
             </p>
           </div>
 
-          <div className="shrink-0 text-right">
-            <p className="font-mono text-base font-extrabold leading-tight text-slate-900">
+          <div className="shrink-0 text-right md:text-left">
+            <p className="font-mono text-base sm:text-lg font-extrabold leading-tight text-slate-900">
               ₹{offer.priceInr.toLocaleString('en-IN')}
             </p>
-            <p className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600">
+            <p className="mt-0.5 inline-flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-slate-600">
               <Clock className="h-3 w-3 text-slate-400" />
               <span>{offer.etaLabel}</span>
             </p>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5 shrink-0">
           {isVerified ? (
             <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700 px-2.5 py-1 text-[11px] font-bold text-white">
               <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
@@ -167,7 +167,7 @@ export function InspectorScreen() {
             </span>
           )}
 
-          <span className="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[10px] font-semibold text-slate-700">
+          <span className="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[10px] sm:text-[11px] font-semibold text-slate-700">
             {offer.boardPcbCode} · {offer.assemblyCode}
           </span>
         </div>
@@ -177,28 +177,39 @@ export function InspectorScreen() {
       {isHoldActiveForThisOffer && holdOrder && (
         <section
           aria-label="Fit-check hold confirmed ticket"
-          className="rounded-2xl border border-emerald-300 bg-emerald-50 p-3.5 shadow-xs space-y-3"
+          className="rounded-2xl border border-emerald-300 bg-emerald-50 p-3.5 sm:p-4 shadow-xs space-y-3"
         >
-          <div className="flex items-start gap-2.5">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-emerald-700 text-white shadow-xs">
-              <TicketCheck className="h-4 w-4" />
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+            <div className="flex items-start gap-2.5 min-w-0">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-emerald-700 text-white shadow-xs">
+                <TicketCheck className="h-4 w-4" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-xs sm:text-sm font-extrabold text-emerald-950">
+                  Ticket #{holdOrder.ticketCode} · Fit-Check Hold Active
+                </p>
+                <p className="mt-0.5 text-xs font-semibold leading-snug text-emerald-900">
+                  ₹0 paid upfront — Pay ₹{offer.priceInr.toLocaleString('en-IN')}{' '}
+                  only after 48-hr bench/TV boot check
+                </p>
+              </div>
             </div>
-            <div className="min-w-0 flex-1">
-              <p className="text-xs font-extrabold text-emerald-950">
-                Ticket #{holdOrder.ticketCode} · Fit-Check Hold Active
-              </p>
-              <p className="mt-0.5 text-xs font-semibold leading-snug text-emerald-900">
-                ₹0 paid upfront — Pay ₹{offer.priceInr.toLocaleString('en-IN')}{' '}
-                only after 48-hr bench/TV boot check
-              </p>
-            </div>
+
+            <button
+              type="button"
+              onClick={() => setIsQuoteModalOpen(true)}
+              className="hidden md:inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-emerald-800 cursor-pointer"
+            >
+              <span>Show Quote to Customer</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
           </div>
 
           <div className="rounded-xl border border-emerald-200 bg-white/90 p-3 space-y-1.5">
             <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-800">
               Bench Check Checklist
             </p>
-            <ol className="space-y-1 text-xs font-medium text-slate-800">
+            <ol className="grid grid-cols-1 md:grid-cols-3 gap-1.5 md:gap-3 text-xs font-medium text-slate-800">
               <li className="flex items-start gap-1.5">
                 <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-700" />
                 <span>
@@ -223,7 +234,7 @@ export function InspectorScreen() {
           <button
             type="button"
             onClick={() => setIsQuoteModalOpen(true)}
-            className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-700 px-3.5 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-emerald-800 cursor-pointer"
+            className="inline-flex md:hidden w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-700 px-3.5 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-emerald-800 cursor-pointer"
           >
             <span>Show Quote to Customer</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -241,6 +252,10 @@ export function InspectorScreen() {
         </section>
       )}
 
+      {/* Responsive Split Workspace: Visual Compare & Pinout (Left) + Beyond-the-Photo & Actions (Right) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-start">
+        <div className="lg:col-span-7 space-y-3 sm:space-y-4">
+
       {/* Interactive Visual Board Compare */}
       <section className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xs space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -257,11 +272,10 @@ export function InspectorScreen() {
               type="button"
               aria-pressed={!isZoomMode}
               onClick={() => setViewMode('side-by-side')}
-              className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-bold transition cursor-pointer ${
-                !isZoomMode
-                  ? 'bg-white text-slate-900 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
+              className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-bold transition cursor-pointer ${!isZoomMode
+                ? 'bg-white text-slate-900 shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
+                }`}
             >
               <ZoomOut className="h-3 w-3" />
               <span>Side-by-Side</span>
@@ -271,11 +285,10 @@ export function InspectorScreen() {
               type="button"
               aria-pressed={isZoomMode}
               onClick={() => setViewMode('zoom')}
-              className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-bold transition cursor-pointer ${
-                isZoomMode
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
+              className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-bold transition cursor-pointer ${isZoomMode
+                ? 'bg-slate-900 text-white shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
+                }`}
             >
               <ZoomIn className="h-3 w-3" />
               <span>Zoom</span>
@@ -293,11 +306,10 @@ export function InspectorScreen() {
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => setActiveHotspotId(spot.id)}
-                className={`rounded-full border px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
-                  isSelected
-                    ? 'border-slate-900 bg-slate-900 text-white shadow-xs'
-                    : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
-                }`}
+                className={`rounded-full border px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${isSelected
+                  ? 'border-slate-900 bg-slate-900 text-white shadow-xs'
+                  : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+                  }`}
               >
                 {spot.shortLabel}
               </button>
@@ -347,11 +359,10 @@ export function InspectorScreen() {
                         left: `${spot.oldBoardPos.x}%`,
                         top: `${spot.oldBoardPos.y}%`,
                       }}
-                      className={`absolute flex h-5 w-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-[10px] font-extrabold transition cursor-pointer ${
-                        isSpotActive
-                          ? 'z-10 scale-110 bg-amber-400 text-slate-950 ring-2 ring-white shadow-md'
-                          : 'bg-slate-900/85 text-white border border-white/80 hover:bg-slate-800'
-                      }`}
+                      className={`absolute flex h-5 w-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-[10px] font-extrabold transition cursor-pointer ${isSpotActive
+                        ? 'z-10 scale-110 bg-amber-400 text-slate-950 ring-2 ring-white shadow-md'
+                        : 'bg-slate-900/85 text-white border border-white/80 hover:bg-slate-800'
+                        }`}
                     >
                       {index + 1}
                     </button>
@@ -402,11 +413,10 @@ export function InspectorScreen() {
                           left: `${spot.supplierBoardPos.x}%`,
                           top: `${spot.supplierBoardPos.y}%`,
                         }}
-                        className={`absolute flex h-5 w-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-[10px] font-extrabold transition cursor-pointer ${
-                          isSpotActive
-                            ? 'z-10 scale-110 bg-amber-400 text-slate-950 ring-2 ring-white shadow-md'
-                            : 'bg-slate-900/85 text-white border border-white/80 hover:bg-slate-800'
-                        }`}
+                        className={`absolute flex h-5 w-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-[10px] font-extrabold transition cursor-pointer ${isSpotActive
+                          ? 'z-10 scale-110 bg-amber-400 text-slate-950 ring-2 ring-white shadow-md'
+                          : 'bg-slate-900/85 text-white border border-white/80 hover:bg-slate-800'
+                          }`}
                       >
                         {index + 1}
                       </button>
@@ -448,7 +458,7 @@ export function InspectorScreen() {
             )}
           </div>
 
-          <div className="grid grid-cols-1 gap-2 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
             <div className="rounded-lg border border-slate-200 bg-white p-2.5">
               <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
                 Your Old Board
@@ -459,13 +469,12 @@ export function InspectorScreen() {
             </div>
 
             <div
-              className={`rounded-lg border p-2.5 ${
-                !offer.hasBoardPhoto
-                  ? 'border-red-200 bg-red-50/70'
-                  : isHotspotResolved(activeSpot)
-                    ? 'border-emerald-200 bg-emerald-50/70'
-                    : 'border-slate-200 bg-white'
-              }`}
+              className={`rounded-lg border p-2.5 ${!offer.hasBoardPhoto
+                ? 'border-red-200 bg-red-50/70'
+                : isHotspotResolved(activeSpot)
+                  ? 'border-emerald-200 bg-emerald-50/70'
+                  : 'border-slate-200 bg-white'
+                }`}
             >
               <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
                 Supplier Board ({offer.name})
@@ -485,211 +494,6 @@ export function InspectorScreen() {
             <span>{activeSpot.techTip}</span>
           </div>
         </div>
-      </section>
-
-      {/* "Beyond the Photo" 3 Plain Trust Checks */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xs space-y-2.5">
-        <div>
-          <h2 className="text-sm font-extrabold text-slate-900">
-            Beyond the Photo (What Eyes Alone Miss)
-          </h2>
-          <p className="mt-0.5 text-[11px] text-slate-600">
-            Same PCB layout can still fail on firmware, dead HDMI IC, or no
-            returns
-          </p>
-        </div>
-
-        <div className="space-y-2">
-          {/* Check 1: Donor TV / Panel Firmware */}
-          <div
-            className={`rounded-xl border p-2.5 ${
-              offer.donorPanelConfirmed
-                ? 'border-emerald-200 bg-emerald-50/70'
-                : 'border-amber-200 bg-amber-50/70'
-            }`}
-          >
-            <div className="flex items-start gap-2">
-              {offer.donorPanelConfirmed ? (
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
-              ) : (
-                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
-              )}
-              <div className="min-w-0 flex-1">
-                <p className="text-xs font-extrabold text-slate-900">
-                  1. Donor TV / Panel Firmware
-                </p>
-                {offer.donorPanelConfirmed ? (
-                  <p className="mt-0.5 text-xs font-semibold text-emerald-900">
-                    Confirmed: {offer.donorPanelConfirmed} (No
-                    inverted/solarized screen risk)
-                  </p>
-                ) : (
-                  <p className="mt-0.5 text-xs font-medium text-amber-950">
-                    Unconfirmed — Same PCB can carry 43&quot; or 50&quot;
-                    firmware
-                  </p>
-                )}
-              </div>
-            </div>
-          </div>
-
-          {/* Check 2: Working Bench Test Proof */}
-          <div
-            className={`rounded-xl border p-2.5 space-y-2 ${
-              offer.bootProofPhotoUrl
-                ? 'border-emerald-200 bg-emerald-50/70'
-                : offer.benchTested
-                  ? 'border-amber-200 bg-amber-50/70'
-                  : 'border-red-200 bg-red-50/70'
-            }`}
-          >
-            <div className="flex items-start gap-2">
-              {offer.bootProofPhotoUrl ? (
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
-              ) : offer.benchTested ? (
-                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
-              ) : (
-                <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-700" />
-              )}
-              <div className="min-w-0 flex-1">
-                <p className="text-xs font-extrabold text-slate-900">
-                  2. Working Bench Test Proof
-                </p>
-                {offer.bootProofPhotoUrl ? (
-                  <p className="mt-0.5 text-xs font-semibold text-emerald-900">
-                    Live TV Boot + HDMI Photo Attached
-                  </p>
-                ) : offer.benchTested ? (
-                  <>
-                    <p className="mt-0.5 text-xs font-medium text-amber-950">
-                      Supplier claims bench-tested — no live lit-screen photo
-                      yet
-                    </p>
-                    <p className="mt-0.5 text-[11px] text-slate-700">
-                      {offer.benchTestDetails}
-                    </p>
-                  </>
-                ) : (
-                  <>
-                    <p className="mt-0.5 text-xs font-bold text-red-900">
-                      Untested — Scrap pull risk
-                    </p>
-                    <p className="mt-0.5 text-[11px] text-red-800">
-                      {offer.benchTestDetails}
-                    </p>
-                  </>
-                )}
-              </div>
-            </div>
-
-            {proofPhotos.length > 0 && (
-              <div className="space-y-2 pt-0.5">
-                <div
-                  className={`grid gap-2 ${
-                    proofPhotos.length === 1 ? 'grid-cols-1' : 'grid-cols-2'
-                  }`}
-                >
-                  {proofPhotos.map((photo) => {
-                    const isExpanded = expandedProofId === photo.id;
-                    return (
-                      <button
-                        key={photo.id}
-                        type="button"
-                        aria-expanded={isExpanded}
-                        onClick={() =>
-                          setExpandedProofId(isExpanded ? null : photo.id)
-                        }
-                        className={`group overflow-hidden rounded-lg border bg-white text-left transition cursor-pointer ${
-                          isExpanded
-                            ? 'border-emerald-700 ring-2 ring-emerald-500/30'
-                            : 'border-emerald-200 hover:border-emerald-400'
-                        }`}
-                      >
-                        <div className="relative aspect-[4/3] w-full bg-slate-900">
-                          <img
-                            src={photo.url}
-                            alt={photo.label}
-                            className="block h-full w-full object-cover"
-                          />
-                          <span className="absolute right-1.5 bottom-1.5 inline-flex items-center gap-1 rounded-full bg-slate-950/80 px-1.5 py-0.5 text-[9px] font-bold text-white">
-                            <Expand className="h-2.5 w-2.5" />
-                            <span>{isExpanded ? 'Hide' : 'Inspect'}</span>
-                          </span>
-                        </div>
-                        <p className="truncate px-2 py-1 text-[10px] font-bold text-slate-800">
-                          {photo.label}
-                        </p>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {activeExpandedProof && (
-                  <div className="overflow-hidden rounded-xl border border-emerald-300 bg-white">
-                    <div className="flex items-center justify-between gap-2 border-b border-emerald-100 bg-emerald-50/70 px-2.5 py-1.5">
-                      <p className="truncate text-[11px] font-bold text-emerald-950">
-                        {activeExpandedProof.label}
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => setExpandedProofId(null)}
-                        aria-label="Close proof preview"
-                        className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-slate-600 hover:bg-emerald-100 cursor-pointer"
-                      >
-                        <X className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
-                    <img
-                      src={activeExpandedProof.url}
-                      alt={activeExpandedProof.caption}
-                      className="block aspect-[4/3] w-full bg-slate-900 object-cover"
-                    />
-                    <p className="px-2.5 py-1.5 text-[11px] font-medium text-slate-700">
-                      {activeExpandedProof.caption}
-                    </p>
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-
-          {/* Check 3: Fit & Return Protection */}
-          <div
-            className={`rounded-xl border p-2.5 ${
-              offer.hasFitGuarantee
-                ? 'border-emerald-200 bg-emerald-50/70'
-                : 'border-red-200 bg-red-50/70'
-            }`}
-          >
-            <div className="flex items-start gap-2">
-              {offer.hasFitGuarantee ? (
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
-              ) : (
-                <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-700" />
-              )}
-              <div className="min-w-0 flex-1">
-                <p className="text-xs font-extrabold text-slate-900">
-                  3. Fit &amp; Return Protection
-                </p>
-                <p
-                  className={`mt-0.5 text-xs font-semibold ${
-                    offer.hasFitGuarantee ? 'text-emerald-900' : 'text-red-900'
-                  }`}
-                >
-                  {offer.fitReturnPolicy}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Latest Answered Reply Note from Supplier */}
-        {latestAnsweredPing?.supplierReplyNote && (
-          <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-950">
-            <span className="font-extrabold">Supplier Reply: </span>
-            <span>{latestAnsweredPing.supplierReplyNote}</span>
-          </div>
-        )}
       </section>
 
       {/* Expandable Accordion: Pinout & Board Specs (Power Users) */}
@@ -779,11 +583,10 @@ export function InspectorScreen() {
                     </div>
 
                     <div
-                      className={`min-w-0 rounded-lg border p-2 ${
-                        showVerifiedRow
-                          ? 'border-emerald-200 bg-emerald-50/80'
-                          : 'border-slate-200 bg-white'
-                      }`}
+                      className={`min-w-0 rounded-lg border p-2 ${showVerifiedRow
+                        ? 'border-emerald-200 bg-emerald-50/80'
+                        : 'border-slate-200 bg-white'
+                        }`}
                     >
                       <p className="text-[9px] font-bold uppercase tracking-wider text-slate-500">
                         Supplier Spec
@@ -796,6 +599,207 @@ export function InspectorScreen() {
                 </div>
               );
             })}
+          </div>
+        )}
+      </section>
+      </div>
+
+      <div className="lg:col-span-5 space-y-3 sm:space-y-4">
+      {/* "Beyond the Photo" 3 Plain Trust Checks */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-4 shadow-xs space-y-2.5">
+        <div>
+          <h2 className="text-sm font-extrabold text-slate-900">
+            Beyond the Photo (What Eyes Alone Miss)
+          </h2>
+          <p className="mt-0.5 text-[11px] text-slate-600">
+            Same PCB layout can still fail on firmware, dead HDMI IC, or no
+            returns
+          </p>
+        </div>
+
+        <div className="space-y-2">
+          {/* Check 1: Donor TV / Panel Firmware */}
+          <div
+            className={`rounded-xl border p-2.5 ${offer.donorPanelConfirmed
+              ? 'border-emerald-200 bg-emerald-50/70'
+              : 'border-amber-200 bg-amber-50/70'
+              }`}
+          >
+            <div className="flex items-start gap-2">
+              {offer.donorPanelConfirmed ? (
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
+              ) : (
+                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
+              )}
+              <div className="min-w-0 flex-1">
+                <p className="text-xs font-extrabold text-slate-900">
+                  1. Donor TV / Panel Firmware
+                </p>
+                {offer.donorPanelConfirmed ? (
+                  <p className="mt-0.5 text-xs font-semibold text-emerald-900">
+                    Confirmed: {offer.donorPanelConfirmed} (No
+                    inverted/solarized screen risk)
+                  </p>
+                ) : (
+                  <p className="mt-0.5 text-xs font-medium text-amber-950">
+                    Unconfirmed — Same PCB can carry 43&quot; or 50&quot;
+                    firmware
+                  </p>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Check 2: Working Bench Test Proof */}
+          <div
+            className={`rounded-xl border p-2.5 space-y-2 ${offer.bootProofPhotoUrl
+              ? 'border-emerald-200 bg-emerald-50/70'
+              : offer.benchTested
+                ? 'border-amber-200 bg-amber-50/70'
+                : 'border-red-200 bg-red-50/70'
+              }`}
+          >
+            <div className="flex items-start gap-2">
+              {offer.bootProofPhotoUrl ? (
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
+              ) : offer.benchTested ? (
+                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
+              ) : (
+                <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-700" />
+              )}
+              <div className="min-w-0 flex-1">
+                <p className="text-xs font-extrabold text-slate-900">
+                  2. Working Bench Test Proof
+                </p>
+                {offer.bootProofPhotoUrl ? (
+                  <p className="mt-0.5 text-xs font-semibold text-emerald-900">
+                    Live TV Boot + HDMI Photo Attached
+                  </p>
+                ) : offer.benchTested ? (
+                  <>
+                    <p className="mt-0.5 text-xs font-medium text-amber-950">
+                      Supplier claims bench-tested — no live lit-screen photo
+                      yet
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-slate-700">
+                      {offer.benchTestDetails}
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p className="mt-0.5 text-xs font-bold text-red-900">
+                      Untested — Scrap pull risk
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-red-800">
+                      {offer.benchTestDetails}
+                    </p>
+                  </>
+                )}
+              </div>
+            </div>
+
+            {proofPhotos.length > 0 && (
+              <div className="space-y-2 pt-0.5">
+                <div
+                  className={`grid gap-2 ${proofPhotos.length === 1 ? 'grid-cols-1' : 'grid-cols-2'
+                    }`}
+                >
+                  {proofPhotos.map((photo) => {
+                    const isExpanded = expandedProofId === photo.id;
+                    return (
+                      <button
+                        key={photo.id}
+                        type="button"
+                        aria-expanded={isExpanded}
+                        onClick={() =>
+                          setExpandedProofId(isExpanded ? null : photo.id)
+                        }
+                        className={`group overflow-hidden rounded-lg border bg-white text-left transition cursor-pointer ${isExpanded
+                          ? 'border-emerald-700 ring-2 ring-emerald-500/30'
+                          : 'border-emerald-200 hover:border-emerald-400'
+                          }`}
+                      >
+                        <div className="relative aspect-[4/3] w-full bg-slate-900">
+                          <img
+                            src={photo.url}
+                            alt={photo.label}
+                            className="block h-full w-full object-cover"
+                          />
+                          <span className="absolute right-1.5 bottom-1.5 inline-flex items-center gap-1 rounded-full bg-slate-950/80 px-1.5 py-0.5 text-[9px] font-bold text-white">
+                            <Expand className="h-2.5 w-2.5" />
+                            <span>{isExpanded ? 'Hide' : 'Inspect'}</span>
+                          </span>
+                        </div>
+                        <p className="truncate px-2 py-1 text-[10px] font-bold text-slate-800">
+                          {photo.label}
+                        </p>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {activeExpandedProof && (
+                  <div className="overflow-hidden rounded-xl border border-emerald-300 bg-white">
+                    <div className="flex items-center justify-between gap-2 border-b border-emerald-100 bg-emerald-50/70 px-2.5 py-1.5">
+                      <p className="truncate text-[11px] font-bold text-emerald-950">
+                        {activeExpandedProof.label}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => setExpandedProofId(null)}
+                        aria-label="Close proof preview"
+                        className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-slate-600 hover:bg-emerald-100 cursor-pointer"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                    <img
+                      src={activeExpandedProof.url}
+                      alt={activeExpandedProof.caption}
+                      className="block aspect-[4/3] w-full bg-slate-900 object-cover"
+                    />
+                    <p className="px-2.5 py-1.5 text-[11px] font-medium text-slate-700">
+                      {activeExpandedProof.caption}
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* Check 3: Fit & Return Protection */}
+          <div
+            className={`rounded-xl border p-2.5 ${offer.hasFitGuarantee
+              ? 'border-emerald-200 bg-emerald-50/70'
+              : 'border-red-200 bg-red-50/70'
+              }`}
+          >
+            <div className="flex items-start gap-2">
+              {offer.hasFitGuarantee ? (
+                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
+              ) : (
+                <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-700" />
+              )}
+              <div className="min-w-0 flex-1">
+                <p className="text-xs font-extrabold text-slate-900">
+                  3. Fit &amp; Return Protection
+                </p>
+                <p
+                  className={`mt-0.5 text-xs font-semibold ${offer.hasFitGuarantee ? 'text-emerald-900' : 'text-red-900'
+                    }`}
+                >
+                  {offer.fitReturnPolicy}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Latest Answered Reply Note from Supplier */}
+        {latestAnsweredPing?.supplierReplyNote && (
+          <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-950">
+            <span className="font-extrabold">Supplier Reply: </span>
+            <span>{latestAnsweredPing.supplierReplyNote}</span>
           </div>
         )}
       </section>
@@ -1000,6 +1004,8 @@ export function InspectorScreen() {
           </button>
         </section>
       )}
+        </div>
+      </div>
 
       <CustomerQuoteModal
         isOpen={isQuoteModalOpen}
